@@ -1,18 +1,19 @@
 `timescale 1ns/1ns
 // ============================================================
 // Full system testbench (OnePulser -> Transmitter -> Receiver)
-//   CLOCK_50 = 20 ns, DIV = 20 -> clk_Slow = 400 ns.
+//   CLOCK_50 = 20 ns, DIV = 12 -> clk_Slow = 240 ns.
 //   For each value: set SW[7:0], press KEY0 (active low) for a while,
 //   wait for the receiver ready pulse and compare LEDR with SW.
 // ============================================================
 module UART_tb;
+    parameter DIV = 12;
     reg        CLOCK_50, KEY0;
     reg  [7:0] SW;
     reg        rst;
     wire [7:0] LEDR;
     integer    errors, received;
 
-    UART #(.DIV(20)) uut (.CLOCK_50(CLOCK_50), .KEY0(KEY0), .SW(SW), .rst(rst), .LEDR(LEDR));
+    UART #(.DIV(DIV)) uut (.CLOCK_50(CLOCK_50), .KEY0(KEY0), .SW(SW), .rst(rst), .LEDR(LEDR));
 
     initial CLOCK_50 = 1'b0;
     always #10 CLOCK_50 = ~CLOCK_50;
@@ -37,10 +38,10 @@ module UART_tb;
         begin
             SW = d;
             #1005;
-            KEY0 = 1'b0;          // press  (about 4 slow clocks)
+            KEY0 = 1'b0;          // press  (several slow clocks)
             #1600;
             KEY0 = 1'b1;          // release
-            #5000;                // 10 bits * 400 ns + margin
+            #5000;                // 10 bits * 240 ns + margin
         end
     endtask
 

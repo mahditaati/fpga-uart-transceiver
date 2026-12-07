@@ -30,7 +30,7 @@ module RX_Controller (
 
     reg [1:0] ps, ns;
 
-    always @(*) begin
+    always @(ps or ser or coH or coF or coD) begin
         ns = IDLE;
         {cntH, cntF, cntD, shift, ready} = 5'b0;
         case (ps)

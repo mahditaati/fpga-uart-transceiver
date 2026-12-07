@@ -3,11 +3,11 @@
 // Top level (DE1 board)
 //   push_button(KEY0) -> OnePulser -> Transmitter -> Receiver -> LED
 //   SW[7:0] = data,  rst = switch SW9 (1 bit)
-//   CLOCK_50 -> Freq_Divider(%20) -> clk_Slow (OnePulser + TX)
+//   CLOCK_50 -> Freq_Divider(%12) -> clk_Slow (OnePulser + TX)
 //   CLOCK_50 -> Receiver (Clk_Fast)
 // ============================================================
 module UART #(
-    parameter DIV = 20               // clk_Fast / clk_Slow
+    parameter DIV = 12               // clk_Fast / clk_Slow (spec: 12x)
 )(
     input  wire       CLOCK_50,
     input  wire       KEY0,          // push button (active low on DE1)

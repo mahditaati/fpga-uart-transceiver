@@ -4,9 +4,9 @@
 # 50 MHz board clock
 create_clock -name CLOCK_50 -period 20.000 [get_ports {CLOCK_50}]
 
-# slow clock made by Freq_Divider (%20) -> 2.5 MHz
+# slow clock made by Freq_Divider (%12) -> 4.167 MHz
 create_generated_clock -name clk_Slow -source [get_ports {CLOCK_50}] \
-    -divide_by 20 [get_registers {*Frq_Divider|clk_out}]
+    -divide_by 12 [get_registers {*Frq_Divider|clk_out}]
 
 derive_clock_uncertainty
 
