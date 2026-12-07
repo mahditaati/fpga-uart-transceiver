@@ -46,7 +46,7 @@ errors = 0
 
 ## نگاشت ماژول‌ها به شکل روی تخته
 ```
-UART.v              top: push_button(KEY0), SW[7:0], SW[9]=rst, CLOCK_50, LEDR[7:0]
+UART.v              top: push_button(KEY0), SW[7:0], rst (switch SW9), CLOCK_50, LEDR[7:0]
 Freq_Divider.v      Frq_Divider  (%20)  -> clk_Slow
 OnePulser.v         IDLE -> High -> Low  (valid = 1 in High)
 Transmitter.v       "Transceiver": TX_Controller + CounterData + ShiftRegister + MUX(1'b1 / bit)
