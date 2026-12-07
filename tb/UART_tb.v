@@ -2,18 +2,19 @@
 // ============================================================
 // Full system testbench (OnePulser -> Transmitter -> Receiver)
 //   CLOCK_50 = 20 ns, DIV = 12 -> clk_Slow = 240 ns.
-//   For each value: set SW[7:0], press KEY0 (active low) for a while,
+//   For each value: set SW[7:0], press KEY[0] (active low) for a while,
 //   wait for the receiver ready pulse and compare LEDR with SW.
 // ============================================================
 module UART_tb;
     parameter DIV = 12;
-    reg        CLOCK_50, KEY0;
+    reg        CLOCK_50;
+    reg  [1:0] KEY;              // KEY[0] = send, KEY[1] = reset (active low)
     reg  [7:0] SW;
-    reg        rst;
     wire [7:0] LEDR;
+    wire [2:0] LEDG;
     integer    errors, received;
 
-    UART #(.DIV(DIV)) uut (.CLOCK_50(CLOCK_50), .KEY0(KEY0), .SW(SW), .rst(rst), .LEDR(LEDR));
+    UART #(.DIV(DIV)) uut (.CLOCK_50(CLOCK_50), .KEY(KEY), .SW(SW), .LEDR(LEDR), .LEDG(LEDG));
 
     initial CLOCK_50 = 1'b0;
     always #10 CLOCK_50 = ~CLOCK_50;
@@ -38,19 +39,26 @@ module UART_tb;
         begin
             SW = d;
             #1005;
-            KEY0 = 1'b0;          // press  (several slow clocks)
+            KEY[0] = 1'b0;        // press  (several slow clocks)
             #1600;
-            KEY0 = 1'b1;          // release
+            if (LEDG[1] !== 1'b1) begin
+                errors = errors + 1;
+                $display("ERROR  t=%0t LEDG[1] should be on while KEY[0] is pressed", $time);
+            end
+            KEY[0] = 1'b1;        // release
             #5000;                // 10 bits * 240 ns + margin
+            if (LEDG !== 3'b001) begin
+                errors = errors + 1;
+                $display("ERROR  t=%0t LEDG=%b (expected 001: byte received)", $time, LEDG);
+            end
         end
     endtask
 
     initial begin
         errors = 0; received = 0;
-        KEY0 = 1'b1;
+        KEY  = 2'b01;            // KEY[1] pressed = reset, KEY[0] released
         SW   = 8'b0000_0000;
-        rst  = 1'b1;             // SW9 = reset
-        #105 rst = 1'b0;
+        #105 KEY[1] = 1'b1;      // release reset
 
         press_send(8'b1010_0101);
         press_send(8'b0000_0001);

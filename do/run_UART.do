@@ -7,13 +7,13 @@ vlog -work work ../tb/UART_tb.v
 vsim -voptargs=+acc work.UART_tb
 add wave -radix hex sim:/UART_tb/CLOCK_50
 add wave -radix hex sim:/UART_tb/uut/clk_Slow
-add wave -radix hex sim:/UART_tb/KEY0
-add wave -radix hex sim:/UART_tb/rst
+add wave -radix binary sim:/UART_tb/KEY
 add wave -radix binary sim:/UART_tb/SW
 add wave -radix hex sim:/UART_tb/valid
 add wave -radix hex sim:/UART_tb/ser
 add wave -radix hex sim:/UART_tb/ready
 add wave -radix binary sim:/UART_tb/LEDR
+add wave -radix binary sim:/UART_tb/LEDG
 add wave -radix decimal sim:/UART_tb/received
 add wave -radix decimal sim:/UART_tb/errors
 run -all
