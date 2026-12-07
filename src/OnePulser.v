@@ -17,7 +17,7 @@ module OnePulser (
     reg [1:0] ps, ns;
 
     // combinational part: next state + outputs
-    always @(*) begin
+    always @(ps or send) begin
         ns    = IDLE;
         valid = 1'b0;
         case (ps)

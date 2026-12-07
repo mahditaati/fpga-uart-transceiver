@@ -3,10 +3,10 @@
 // Receiver
 //   RX_Controller + CounterHalf + CounterFull + CounterData
 //   + ShiftRegister.   Runs on the FAST clock (Clk 50 MHz).
-//   CLKS_PER_BIT = f_fast / f_slow  (board: %20 -> 20)
+//   CLKS_PER_BIT = f_fast / f_slow  (spec: 12x -> 12)
 // ============================================================
 module Receiver #(
-    parameter CLKS_PER_BIT = 20
+    parameter CLKS_PER_BIT = 12
 )(
     input  wire       clk,      // Clk_Fast (50 MHz)
     input  wire       rst,

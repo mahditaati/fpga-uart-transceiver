@@ -1,10 +1,10 @@
 `timescale 1ns/1ns
 // ============================================================
 // Frequency divider: clk_out = clk_in / DIV   (DIV must be even)
-// Board: %20  ->  50 MHz / 20 = 2.5 MHz slow clock
+// Spec: %12  ->  50 MHz / 12 = 4.167 MHz slow clock
 // ============================================================
 module Freq_Divider #(
-    parameter DIV = 20
+    parameter DIV = 12
 )(
     input  wire clk_in,
     input  wire rst,

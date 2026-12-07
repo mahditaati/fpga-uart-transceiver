@@ -23,7 +23,7 @@ module TX_Controller (
 
     reg [1:0] ps, ns;
 
-    always @(*) begin
+    always @(ps or valid or coD) begin
         ns    = IDLE;
         {ldC, cntD, load, shift, sel} = 5'b0;
         case (ps)

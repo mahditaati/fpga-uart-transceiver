@@ -1,14 +1,14 @@
 `timescale 1ns/1ns
 // ============================================================
 // Receiver testbench
-//   Fast clock 50 MHz (20 ns), CLKS_PER_BIT = 20 -> one bit = 400 ns.
+//   Fast clock 50 MHz (20 ns), CLKS_PER_BIT = 12 -> one bit = 240 ns.
 //   A behavioural sender puts frames on ser; the received byte
 //   (dataout at the ready pulse) is compared with the sent byte.
 //   Also checks: a short glitch (false start) and a frame with a
 //   bad stop bit must NOT produce ready.
 // ============================================================
 module Receiver_tb;
-    parameter CLKS_PER_BIT = 20;
+    parameter CLKS_PER_BIT = 12;
     localparam BIT = CLKS_PER_BIT * 20;     // ns per bit
 
     reg        clk, rst, ser;
