@@ -12,10 +12,16 @@ set_global_assignment -name SDC_FILE UART.sdc
 # 50 MHz clock
 set_location_assignment PIN_L1  -to CLOCK_50
 
-# push button KEY0 (send)
-set_location_assignment PIN_R22 -to KEY0
+# push buttons: KEY[0] = send, KEY[1] = reset (as in the lab reference pin table)
+set_location_assignment PIN_R22 -to KEY\[1\]
+set_location_assignment PIN_R21 -to KEY\[0\]
 
-# switches: SW[7:0] data, switch SW9 -> rst
+# green LEDs: status
+set_location_assignment PIN_V22 -to LEDG\[2\]
+set_location_assignment PIN_U21 -to LEDG\[1\]
+set_location_assignment PIN_U22 -to LEDG\[0\]
+
+# switches: SW[7:0] data
 set_location_assignment PIN_L22 -to SW\[0\]
 set_location_assignment PIN_L21 -to SW\[1\]
 set_location_assignment PIN_M22 -to SW\[2\]
@@ -24,7 +30,6 @@ set_location_assignment PIN_W12 -to SW\[4\]
 set_location_assignment PIN_U12 -to SW\[5\]
 set_location_assignment PIN_U11 -to SW\[6\]
 set_location_assignment PIN_M2  -to SW\[7\]
-set_location_assignment PIN_L2  -to rst
 
 # red LEDs: received data
 set_location_assignment PIN_R20 -to LEDR\[0\]

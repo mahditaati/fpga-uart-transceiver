@@ -1,22 +1,28 @@
 `timescale 1ns/1ns
 // ============================================================
 // Top level (DE1 board)
-//   push_button(KEY0) -> OnePulser -> Transmitter -> Receiver -> LED
-//   SW[7:0] = data,  rst = switch SW9 (1 bit)
+//   KEY[0] (push button) -> OnePulser -> Transmitter -> Receiver -> LEDR
+//   KEY[1] = reset (push button),  SW[7:0] = data
 //   CLOCK_50 -> Freq_Divider(%12) -> clk_Slow (OnePulser + TX)
 //   CLOCK_50 -> Receiver (Clk_Fast)
+//   Green LEDs:  LEDG[0] = byte received (held until the next send)
+//                LEDG[1] = send button pressed
+//                LEDG[2] = reset button pressed
+//   DE1 push buttons are active low (pressed = 0).
 // ============================================================
 module UART #(
     parameter DIV = 12               // clk_Fast / clk_Slow (spec: 12x)
 )(
     input  wire       CLOCK_50,
-    input  wire       KEY0,          // push button (active low on DE1)
+    input  wire [1:0] KEY,           // KEY[0] = send, KEY[1] = reset
     input  wire [7:0] SW,            // data switches
-    input  wire       rst,           // reset (switch SW9 on the board)
-    output wire [7:0] LEDR
+    output wire [7:0] LEDR,          // received data
+    output wire [2:0] LEDG           // status
 );
-    wire send = ~KEY0;
+    wire send = ~KEY[0];
+    wire rst  = ~KEY[1];
     wire clk_Slow, valid, ser, ready;
+    reg  received;
 
     Freq_Divider #(.DIV(DIV)) Frq_Divider (
         .clk_in(CLOCK_50), .rst(rst), .clk_out(clk_Slow)
@@ -35,4 +41,13 @@ module UART #(
         .clk(CLOCK_50), .rst(rst), .ser(ser),
         .dataout(LEDR), .ready(ready)
     );
+
+    // "byte received" flag: set by the ready pulse, cleared by a new send
+    always @(posedge CLOCK_50 or posedge rst) begin
+        if (rst)        received <= 1'b0;
+        else if (ready) received <= 1'b1;
+        else if (valid) received <= 1'b0;
+    end
+
+    assign LEDG = {rst, send, received};
 endmodule
