@@ -7,11 +7,12 @@
 // ============================================================
 module UART_tb;
     reg        CLOCK_50, KEY0;
-    reg  [9:0] SW;
+    reg  [7:0] SW;
+    reg        rst;
     wire [7:0] LEDR;
     integer    errors, received;
 
-    UART #(.DIV(20)) uut (.CLOCK_50(CLOCK_50), .KEY0(KEY0), .SW(SW), .LEDR(LEDR));
+    UART #(.DIV(20)) uut (.CLOCK_50(CLOCK_50), .KEY0(KEY0), .SW(SW), .rst(rst), .LEDR(LEDR));
 
     initial CLOCK_50 = 1'b0;
     always #10 CLOCK_50 = ~CLOCK_50;
@@ -23,18 +24,18 @@ module UART_tb;
     always @(posedge CLOCK_50)
         if (ready) begin
             received = received + 1;
-            if (LEDR !== SW[7:0]) begin
+            if (LEDR !== SW) begin
                 errors = errors + 1;
-                $display("ERROR  t=%0t SW=%b LEDR=%b", $time, SW[7:0], LEDR);
+                $display("ERROR  t=%0t SW=%b LEDR=%b", $time, SW, LEDR);
             end
             else
-                $display("OK     t=%0t SW=%b LEDR=%b", $time, SW[7:0], LEDR);
+                $display("OK     t=%0t SW=%b LEDR=%b", $time, SW, LEDR);
         end
 
     task press_send;
         input [7:0] d;
         begin
-            SW[7:0] = d;
+            SW = d;
             #1005;
             KEY0 = 1'b0;          // press  (about 4 slow clocks)
             #1600;
@@ -46,8 +47,9 @@ module UART_tb;
     initial begin
         errors = 0; received = 0;
         KEY0 = 1'b1;
-        SW   = 10'b10_0000_0000;  // SW9 = reset
-        #105 SW[9] = 1'b0;
+        SW   = 8'b0000_0000;
+        rst  = 1'b1;             // SW9 = reset
+        #105 rst = 1'b0;
 
         press_send(8'b1010_0101);
         press_send(8'b0000_0001);

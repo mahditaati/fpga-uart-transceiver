@@ -6,6 +6,7 @@ vlog -work work ../src/Counter.v ../src/Freq_Divider.v ../src/OnePulser.v ../src
 vlog -work work ../tb/UART_tb.v
 vsim -voptargs=+acc work.UART_tb
 add wave sim:/UART_tb/CLOCK_50 sim:/UART_tb/uut/clk_Slow sim:/UART_tb/KEY0
+add wave sim:/UART_tb/rst
 add wave -radix binary sim:/UART_tb/SW
 add wave sim:/UART_tb/valid sim:/UART_tb/ser sim:/UART_tb/ready
 add wave -radix binary sim:/UART_tb/LEDR
