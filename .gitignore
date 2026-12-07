@@ -4,3 +4,4 @@ incremental_db/
 do/work/
 *.wlf
 simulation/
+output_files/
