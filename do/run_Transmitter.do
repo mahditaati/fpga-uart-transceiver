@@ -9,12 +9,9 @@ add wave -radix hex sim:/Transmitter_tb/clk
 add wave -radix hex sim:/Transmitter_tb/rst
 add wave -radix hex sim:/Transmitter_tb/valid
 add wave -radix binary sim:/Transmitter_tb/data
-add wave -radix hex sim:/Transmitter_tb/ser
 add wave -radix hex sim:/Transmitter_tb/errors
 add wave -radix hex sim:/Transmitter_tb/k
 add wave -radix hex sim:/Transmitter_tb/got
-add wave -divider internal
-add wave -radix unsigned sim:/Transmitter_tb/uut/TX_Controller/ps
-add wave -radix hex sim:/Transmitter_tb/uut/ShiftRegister/q
+add wave -radix hex sim:/Transmitter_tb/ser
 run -all
 wave zoom full
