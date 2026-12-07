@@ -5,3 +5,4 @@ do/work/
 *.wlf
 simulation/
 output_files/
+*.svf
