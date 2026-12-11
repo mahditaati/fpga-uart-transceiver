@@ -6,3 +6,7 @@ do/work/
 simulation/
 output_files/
 *.svf
+build/
+*.vcd
+do/transcript
+do/modelsim.ini
