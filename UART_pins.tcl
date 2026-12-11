@@ -1,8 +1,5 @@
-# ============================================================
-# DE1 (Cyclone II EP2C20F484C7) pin assignments for top module UART
-# Usage (project open in Quartus):  Tools > Tcl Scripts... > select this file > Run
-# Then recompile.  Check the pin numbers against the DE1 User Manual.
-# ============================================================
+# DE1 (Cyclone II EP2C20F484C7) pin assignments for the top module UART
+# Quartus: Tools > Tcl Scripts... > select this file > Run, then recompile.
 set_global_assignment -name FAMILY "Cyclone II"
 set_global_assignment -name DEVICE EP2C20F484C7
 set_global_assignment -name TOP_LEVEL_ENTITY UART
@@ -12,9 +9,16 @@ set_global_assignment -name SDC_FILE UART.sdc
 # 50 MHz clock
 set_location_assignment PIN_L1  -to CLOCK_50
 
-# push buttons: KEY[0] = send, KEY[1] = reset (as in the lab reference pin table)
-set_location_assignment PIN_R22 -to KEY\[1\]
-set_location_assignment PIN_R21 -to KEY\[0\]
+# push buttons (active low): KEY[0] = reset, KEY[1] = send
+set_location_assignment PIN_R22 -to KEY\[0\]
+set_location_assignment PIN_R21 -to KEY\[1\]
+
+# switch SW9: receiver input, 0 = loopback, 1 = RS-232 from the PC
+set_location_assignment PIN_L2  -to RX_SEL
+
+# RS-232 port
+set_location_assignment PIN_F14 -to UART_RXD
+set_location_assignment PIN_G12 -to UART_TXD
 
 # green LEDs: status
 set_location_assignment PIN_V22 -to LEDG\[2\]

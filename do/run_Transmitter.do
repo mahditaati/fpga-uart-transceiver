@@ -1,8 +1,8 @@
-# ModelSim: in the Transcript window ->  cd <path>/UART_Lab3/do   then   do run_Transmitter.do
+# ModelSim: in the Transcript window ->  cd <path>/fpga-uart-transceiver/do   then   do run_Transmitter.do
 quit -sim
 if {![file exists work]} { vlib work }
 vmap work work
-vlog -work work ../src/Counter.v ../src/Freq_Divider.v ../src/OnePulser.v ../src/TX_Controller.v ../src/TX_ShiftRegister.v ../src/Transmitter.v ../src/RX_Controller.v ../src/RX_ShiftRegister.v ../src/Receiver.v ../src/UART.v
+vlog -work work ../src/Counter.v ../src/Debouncer.v ../src/Freq_Divider.v ../src/OnePulser.v ../src/TX_Controller.v ../src/TX_ShiftRegister.v ../src/Transmitter.v ../src/RX_Controller.v ../src/RX_ShiftRegister.v ../src/Receiver.v ../src/UART.v
 vlog -work work ../tb/Transmitter_tb.v
 vsim -voptargs=+acc work.Transmitter_tb
 add wave -radix hex sim:/Transmitter_tb/clk
