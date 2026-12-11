@@ -1,10 +1,6 @@
 `timescale 1ns/1ns
-// ============================================================
 // Transmitter shift register (10 bits)
-//   load  : {stop=1, data[7:0], start=0}
-//   shift : shift right, MSB filled with 1'b1 (idle level)
-//   sout  : q[0]  (LSB first)
-// ============================================================
+//   load: {stop = 1, data, start = 0}, shift: right, MSB filled with 1
 module TX_ShiftRegister (
     input  wire       clk,
     input  wire       rst,

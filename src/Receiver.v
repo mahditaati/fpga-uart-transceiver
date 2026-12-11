@@ -1,14 +1,11 @@
 `timescale 1ns/1ns
-// ============================================================
-// Receiver
-//   RX_Controller + CounterHalf + CounterFull + CounterData
-//   + ShiftRegister.   Runs on the FAST clock (Clk 50 MHz).
-//   CLKS_PER_BIT = f_fast / f_slow  (spec: 12x -> 12)
-// ============================================================
+// Receiver: RX_Controller + CounterHalf + CounterFull + CounterData
+// + ShiftRegister. Runs on the fast clock (50 MHz).
+// CLKS_PER_BIT = fast clock / bit rate.
 module Receiver #(
     parameter CLKS_PER_BIT = 12
 )(
-    input  wire       clk,      // Clk_Fast (50 MHz)
+    input  wire       clk,      // fast clock (50 MHz)
     input  wire       rst,
     input  wire       ser,      // RX serial line
     output wire [7:0] dataout,  // DataOut -> LED[7:0]

@@ -1,15 +1,9 @@
 `timescale 1ns/1ns
-// ============================================================
 // Receiver controller (Huffman coding style)
-//   IDLE : wait while Ser = 1;  Ser = 0 (falling edge) -> HALF
-//   HALF : count half a bit (CntH). On CoH sample the start bit:
-//          still 0 -> DATA (valid start), 1 -> IDLE (glitch)
-//   DATA : count a full bit (CntF). On CoF: shift the sample into
-//          the shift register and count it (CntD).
-//          After the 8th bit (CoD) -> STOP
-//   STOP : count a full bit. On CoF check the stop bit:
-//          1 -> ready pulse (byte valid). Then -> IDLE
-// ============================================================
+//   IDLE: wait while ser = 1, ser = 0 -> HALF
+//   HALF: count half a bit, then check the start bit (0 -> DATA, 1 -> IDLE)
+//   DATA: count a full bit, shift the sample in; after 8 bits -> STOP
+//   STOP: count a full bit, ready = 1 if the stop bit is 1, then -> IDLE
 module RX_Controller (
     input  wire clk,
     input  wire rst,

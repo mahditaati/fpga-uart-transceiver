@@ -1,9 +1,6 @@
 `timescale 1ns/1ns
-// ============================================================
-// One-Pulser (Huffman coding style)
-// IDLE --send--> HIGH --(always)--> LOW --!send--> IDLE
-// valid = 1 only in HIGH  => exactly one clock pulse per press
-// ============================================================
+// One-pulser: IDLE --send--> HIGH --> LOW --!send--> IDLE
+// valid = 1 only in HIGH, so one press gives one clock pulse.
 module OnePulser (
     input  wire clk,
     input  wire rst,

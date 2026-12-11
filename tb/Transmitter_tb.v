@@ -1,11 +1,9 @@
 `timescale 1ns/1ns
-// ============================================================
 // Transmitter testbench
-//   clk period 20 ns. For every vector: put data, give a one-clock
-//   valid pulse, then sample ser in the middle of each bit (negedge)
-//   into got[k]. got must equal {1'b1, data, 1'b0}.
-//   Expected: errors = 0 , got = 34a 202 300 200 3fe 278 224 38c
-// ============================================================
+//   20 ns clock. For every byte: one clock valid pulse, then ser is
+//   sampled in the middle of each bit (negedge) into got[k].
+//   got must be {1'b1, data, 1'b0}:
+//   34a 202 300 200 3fe 278 224 38c, end at 2700 ns.
 module Transmitter_tb;
     reg        clk, rst, valid;
     reg  [7:0] data;

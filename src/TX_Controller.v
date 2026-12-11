@@ -1,11 +1,8 @@
 `timescale 1ns/1ns
-// ============================================================
 // Transmitter controller (Huffman coding style)
-//   IDLE : ser = 1'b1, counter initialised (ldC)   --valid--> LOAD
-//   LOAD : load frame into shift register           ---------> SEND
-//   SEND : sel=1 (ser = shift-register LSB), shift, count bits
-//          after 10 bits (CoD)                       ---------> IDLE
-// ============================================================
+//   IDLE: ser = 1, counter cleared (ldC); valid -> LOAD
+//   LOAD: load the frame into the shift register -> SEND
+//   SEND: sel = 1, shift and count; after 10 bits -> IDLE
 module TX_Controller (
     input  wire clk,
     input  wire rst,

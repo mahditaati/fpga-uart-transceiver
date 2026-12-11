@@ -1,9 +1,6 @@
 `timescale 1ns/1ns
-// ============================================================
-// Receiver shift register (8 bits, serial-in / parallel-out)
-// Bits arrive LSB first, so each new bit enters at the MSB and
-// the register shifts right. After 8 shifts q = received byte.
-// ============================================================
+// Receiver shift register. Bits come LSB first, so each new bit
+// enters at the MSB and the register shifts right.
 module RX_ShiftRegister (
     input  wire       clk,
     input  wire       rst,

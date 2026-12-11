@@ -1,10 +1,6 @@
 `timescale 1ns/1ns
-// ============================================================
-// Transmitter (the "Transceiver" box on the board)
-//   TX_Controller + CounterData + ShiftRegister + output MUX
-//   MUX: sel=0 -> 1'b1 (idle line),  sel=1 -> shift-register bit
-//   Runs on the SLOW clock: one bit per clock.
-// ============================================================
+// Transmitter: TX_Controller + CounterData + ShiftRegister + output mux.
+// Runs on the slow clock, one bit per clock.
 module Transmitter (
     input  wire       clk,     // clk_Slow
     input  wire       rst,

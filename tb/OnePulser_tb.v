@@ -1,10 +1,7 @@
 `timescale 1ns/1ns
-// ============================================================
-// One-Pulser testbench
-//   send is held high for several clocks (and also for a very
-//   short time, and with "bounces" while held). Every press must
-//   give exactly ONE valid pulse of one clock width.
-// ============================================================
+// One-pulser testbench
+//   send is held for 1, 5 and 12 clocks and once with a short bounce.
+//   Every press must give exactly one valid pulse of one clock.
 module OnePulser_tb;
     reg     clk, rst, send;
     wire    valid;

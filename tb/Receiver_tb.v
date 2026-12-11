@@ -1,12 +1,9 @@
 `timescale 1ns/1ns
-// ============================================================
 // Receiver testbench
-//   Fast clock 50 MHz (20 ns), CLKS_PER_BIT = 12 -> one bit = 240 ns.
-//   A behavioural sender puts frames on ser; the received byte
-//   (dataout at the ready pulse) is compared with the sent byte.
-//   Also checks: a short glitch (false start) and a frame with a
-//   bad stop bit must NOT produce ready.
-// ============================================================
+//   50 MHz clock, CLKS_PER_BIT = 12 -> one bit = 240 ns.
+//   A behavioural sender puts frames on ser and the byte at the ready
+//   pulse is compared with the sent one. A short glitch (false start)
+//   and a frame with a bad stop bit must not give ready.
 module Receiver_tb;
     parameter CLKS_PER_BIT = 12;
     localparam BIT = CLKS_PER_BIT * 20;     // ns per bit
@@ -50,7 +47,7 @@ module Receiver_tb;
         end
     endtask
 
-    integer before;
+    integer prev;
 
     initial begin
         errors = 0; received = 0; expected = 8'h00;
@@ -68,19 +65,19 @@ module Receiver_tb;
         send_frame(8'b1100_0110, 1'b1);
 
         // false start: glitch shorter than half a bit
-        before = received;
+        prev = received;
         ser = 1'b0; #(BIT/4); ser = 1'b1; #(2*BIT);
-        if (received != before) begin
+        if (received != prev) begin
             errors = errors + 1;
             $display("ERROR  glitch was accepted as a frame");
         end
         else $display("OK     glitch rejected");
 
         // bad stop bit -> no ready
-        before = received;
+        prev = received;
         send_frame(8'h5A, 1'b0);
         #(BIT);
-        if (received != before) begin
+        if (received != prev) begin
             errors = errors + 1;
             $display("ERROR  frame with bad stop bit was accepted");
         end

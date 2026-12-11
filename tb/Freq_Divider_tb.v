@@ -1,8 +1,6 @@
 `timescale 1ns/1ns
-// ============================================================
 // Frequency divider testbench
-//   50 MHz input (20 ns). DIV = 12 -> output period must be 240 ns.
-// ============================================================
+//   50 MHz input, DIV = 12 -> output period must be 240 ns.
 module Freq_Divider_tb;
     parameter DIV = 12;
     localparam PERIOD = DIV * 20;           // expected output period (ns)
